@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grecia · De Persia a Alejandro Magno</title>
+  <style>
+    :root{
+      --bg:#f6fbff;
+      --card:#ffffff;
+      --ink:#1f2f3d;
+      --muted:#627181;
+      --line:#d7e3ef;
+      --blue:#5aa9e6;
+      --blue2:#2f7fc1;
+      --violet:#8b5cf6;
+      --green:#22a06b;
+      --red:#d14b5a;
+      --gold:#e4b64a;
+      --soft:#eef6ff;
+      --soft2:#f7f2ff;
+      --soft3:#eefbf4;
+      --soft4:#fff8ec;
+      --ok:#166534;
+      --okbg:#ecfdf3;
+      --bad:#991b1b;
+      --badbg:#fef2f2;
+      --warn:#9a3412;
+      --warnbg:#fff7ed;
+      --shadow:0 16px 40px rgba(45,90,135,.10);
+      --radius:24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    body{
+      font-family:Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left,#f8fcff 0%,#f6fbff 45%,#f9fcfe 100%);
+      color:var(--ink);
+      line-height:1.5;
+    }
+
+    .wrap{
+      width:min(1220px,94%);
+      margin:22px auto 40px;
+    }
+
+    .hero{
+      background:linear-gradient(135deg,#7ab8ff 0%, #5aa9e6 40%, #8b5cf6 100%);
+      color:#fff;
+      border-radius:30px;
+      padding:30px 24px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero::after{
+      content:"";
+      position:absolute;
+      right:-60px;
+      top:-70px;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      background:rgba(255,255,255,.12);
+    }
+
+    .hero h1{
+      margin:0 0 10px;
+      font-size:clamp(2rem,3.4vw,3rem);
+      line-height:1.05;
+    }
+
+    .hero p{
+      margin:0;
+      max-width:920px;
+      font-size:1.03rem;
+    }
+
+    .top{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1.35fr 1fr;
+      gap:16px;
+    }
+
+    .panel{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:22px;
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+
+    .stats{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:10px;
+    }
+
+    .stat{
+      background:var(--soft);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      text-align:center;
+    }
+
+    .stat .n{
+      font-size:1.45rem;
+      font-weight:900;
+      color:var(--blue2);
+    }
+
+    .stat .l{
+      font-size:.9rem;
+      color:var(--muted);
+    }
+
+    .progress{
+      width:100%;
+      height:14px;
+      border-radius:999px;
+      background:#e7f1fa;
+      overflow:hidden;
+      border:1px solid #d7e5f2;
+      margin-top:10px;
+    }
+
+    .bar{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg,#8b5cf6,#5aa9e6,#22a06b);
+      transition:width .35s ease;
+    }
+
+    .nav{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin:18px 0 20px;
+    }
+
+    .nav button,
+    .btn{
+      border:none;
+      background:#fff;
+      color:var(--ink);
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:10px 15px;
+      font-weight:800;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+
+    .nav button:hover,
+    .btn:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 20px rgba(45,90,135,.10);
+    }
+
+    .nav button.active{
+      background:var(--blue);
+      color:#fff;
+      border-color:transparent;
+    }
+
+    .screen{
+      display:none;
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .screen.active{display:block}
+
+    h2{
+      margin:0 0 8px;
+      font-size:1.72rem;
+    }
+
+    h3{
+      margin:0 0 8px;
+      font-size:1.12rem;
+    }
+
+    .sub{
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+
+    .grid{display:grid;gap:16px}
+    .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+    @media (max-width:950px){
+      .top,.g2,.g3,.g4,.stats{grid-template-columns:1fr}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      background:#fff;
+    }
+
+    .soft{background:var(--soft)}
+    .soft2{background:var(--soft2)}
+    .soft3{background:var(--soft3)}
+    .soft4{background:var(--soft4)}
+
+    .tag{
+      display:inline-block;
+      background:#eef6ff;
+      color:var(--blue2);
+      border:1px solid #d0e3f5;
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:.82rem;
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    .step{
+      border-radius:16px;
+      border:1px solid var(--line);
+      padding:14px;
+    }
+
+    .step1{background:#eef6ff}
+    .step2{background:#f7f2ff}
+    .step3{background:#eefbf4}
+
+    .text-box{
+      background:#fbfdff;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+      margin:10px 0 14px;
+    }
+
+    .timeline{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .time-item{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      background:#fff;
+    }
+
+    .time-icon{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-size:1.1rem;
+      font-weight:900;
+      flex:0 0 42px;
+      color:#fff;
+    }
+
+    .persia{background:var(--red)}
+    .delos{background:var(--blue)}
+    .money{background:var(--gold); color:#5a4200}
+    .war{background:#7c3aed}
+    .weak{background:#64748b}
+    .macedonia{background:var(--green)}
+    .alex{background:#0ea5e9}
+
+    .question{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fcfeff;
+      padding:16px;
+      margin:14px 0;
+    }
+
+    .question p{
+      margin:0 0 12px;
+      font-weight:800;
+    }
+
+    .options{
+      display:grid;
+      gap:10px;
+    }
+
+    .option{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:#fff;
+      cursor:pointer;
+    }
+
+    .option input{margin-top:3px}
+
+    .mini{
+      color:var(--muted);
+      font-size:.94rem;
+    }
+
+    input[type="text"], textarea, select{
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px 13px;
+      font:inherit;
+      color:var(--ink);
+      background:#fff;
+    }
+
+    textarea{
+      min-height:140px;
+      resize:vertical;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .btn.primary{
+      background:var(--blue);
+      color:#fff;
+      border-color:transparent;
+    }
+
+    .btn.secondary{
+      color:var(--blue2);
+      background:#fff;
+      border-color:#cfe0f0;
+    }
+
+    .feedback{
+      margin-top:12px;
+      border-radius:16px;
+      padding:12px 14px;
+      display:none;
+    }
+
+    .feedback.ok{
+      display:block;
+      background:var(--okbg);
+      color:var(--ok);
+      border:1px solid #bde6c9;
+    }
+
+    .feedback.bad{
+      display:block;
+      background:var(--badbg);
+      color:var(--bad);
+      border:1px solid #efc3c3;
+    }
+
+    .feedback.warn{
+      display:block;
+      background:var(--warnbg);
+      color:var(--warn);
+      border:1px solid #ebcfb2;
+    }
+
+    .ordered-list{
+      display:grid;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .order-item{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px;
+      background:#fff;
+    }
+
+    .order-num{
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      background:var(--soft);
+      color:var(--blue2);
+      font-weight:900;
+      flex:0 0 34px;
+    }
+
+    .pill{
+      display:inline-block;
+      border:1px solid var(--line);
+      border-radius:999px;
+      padding:6px 12px;
+      background:#fff;
+      font-weight:800;
+      margin:4px 6px 0 0;
+    }
+
+    .score-big{
+      font-size:3rem;
+      line-height:1;
+      font-weight:900;
+      color:var(--blue2);
+    }
+
+    .center{text-align:center}
+
+    .review-list{
+      display:grid;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .review-item{
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:12px;
+      background:#fff;
+    }
+
+    .footer-note{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:.93rem;
+    }
+
+    .routine{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:14px;
+    }
+
+    @media (max-width:950px){
+      .routine{grid-template-columns:1fr}
+    }
+
+    .routine .card{
+      min-height:180px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Grecia · De Persia a Alejandro Magno</h1>
+      <p>
+        Actividades interactivas para comprender y ordenar esta sucesión de hechos:
+        <strong>persas contra griegos → Liga de Delos → guerra entre Esparta y Atenas → Grecia débil → Filipo II → Alejandro Magno</strong>.
+        Pensado para 1º ESO y adaptado con frases claras y estructura visual.
+      </p>
+    </section>
+
+    <section class="top">
+      <div class="panel">
+        <div class="tag">Rutina eficaz de sesión</div>
+        <div class="mini">
+          1. Miro la secuencia · 2. Entiendo las relaciones · 3. Lo explico yo.  
+          Todo con actividades cortas, visuales y autocorregibles.
+        </div>
+        <div class="progress"><div class="bar" id="bar"></div></div>
+      </div>
+
+      <div class="panel">
+        <div class="stats">
+          <div class="stat">
+            <div class="n" id="score">0</div>
+            <div class="l">Puntos</div>
+          </div>
+          <div class="stat">
+            <div class="n" id="done">0</div>
+            <div class="l">Hechas</div>
+          </div>
+          <div class="stat">
+            <div class="n" id="level">0%</div>
+            <div class="l">Progreso</div>
+          </div>
+          <div class="stat">
+            <div class="n" id="errorsCount">0</div>
+            <div class="l">Fallos</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="nav" id="nav"></nav>
+
+    <!-- 1 -->
+    <section class="screen active" data-title="1 · Miro la secuencia">
+      <h2>Rutina 1 · Miro la secuencia</h2>
+      <p class="sub">Primero vemos la historia completa con frases muy claras.</p>
+
+      <div class="timeline">
+        <div class="time-item">
+          <div class="time-icon persia">⚔️</div>
+          <div><strong>1. Persas contra griegos</strong><br><span class="mini">Los persas luchan contra los griegos.</span></div>
+        </div>
+        <div class="time-item">
+          <div class="time-icon delos">🤝</div>
+          <div><strong>2. Atenas crea la Liga de Delos</strong><br><span class="mini">Atenas une a muchas polis.</span></div>
+        </div>
+        <div class="time-item">
+          <div class="time-icon money">🪙</div>
+          <div><strong>3. Las polis pagan</strong><br><span class="mini">Pagaban dinero para tener un ejército común.</span></div>
+        </div>
+        <div class="time-item">
+          <div class="time-icon war">⚔️</div>
+          <div><strong>4. Esparta lucha contra Atenas</strong><br><span class="mini">Esparta no quiere que Atenas mande tanto.</span></div>
+        </div>
+        <div class="time-item">
+          <div class="time-icon war">🏆</div>
+          <div><strong>5. Gana Esparta</strong><br><span class="mini">Esparta derrota a Atenas.</span></div>
+        </div>
+        <div class="time-item">
+          <div class="time-icon weak">💥</div>
+          <div><strong>6. Grecia queda débil</strong><br><span class="mini">Después de la guerra, Grecia queda destruida y dividida.</span></div>
+        </div>
+        <div class="time-item">
+          <div class="time-icon macedonia">👑</div>
+          <div><strong>7. Filipo II conquista Grecia</strong><br><span class="mini">Macedonia aprovecha la debilidad griega.</span></div>
+        </div>
+        <div class="time-item">
+          <div class="time-icon alex">🌍</div>
+          <div><strong>8. Alejandro Magno expande Grecia</strong><br><span class="mini">Lleva el poder griego hasta la India.</span></div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="screen" data-title="2 · Rutina visual">
+      <h2>Rutina eficaz para una sesión</h2>
+      <p class="sub">Aquí tienes la estructura didáctica convertida en actividad.</p>
+
+      <div class="routine">
+        <div class="card step1">
+          <div class="tag">Bloque 1</div>
+          <h3>Miro la secuencia</h3>
+          <p>Leo los hechos, veo el orden y reconozco quién hace qué.</p>
+          <p class="mini">Objetivo: saber colocar la historia en línea.</p>
+        </div>
+        <div class="card step2">
+          <div class="tag">Bloque 2</div>
+          <h3>Entiendo la relación</h3>
+          <p>Trabajo causa y consecuencia: por qué pasa una cosa y qué ocurre después.</p>
+          <p class="mini">Objetivo: interpretar la historia, no solo memorizarla.</p>
+        </div>
+        <div class="card step3">
+          <div class="tag">Bloque 3</div>
+          <h3>Lo explico yo</h3>
+          <p>Completo huecos, ordeno y escribo una explicación final en frases cortas.</p>
+          <p class="mini">Objetivo: expresar la secuencia con seguridad.</p>
+        </div>
+      </div>
+
+      <div class="text-box">
+        <strong>Fórmula fácil para recordar:</strong><br>
+        <span class="pill">Persas</span>
+        <span class="pill">Liga de Delos</span>
+        <span class="pill">Esparta gana</span>
+        <span class="pill">Grecia débil</span>
+        <span class="pill">Filipo II</span>
+        <span class="pill">Alejandro Magno</span>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="screen" data-title="3 · Ordena la historia">
+      <h2>Actividad 1 · Ordena la historia</h2>
+      <p class="sub">Pon las frases en el orden correcto.</p>
+
+      <div class="ordered-list">
+        <label class="order-item">
+          <span class="order-num">1</span>
+          <select id="ord1">
+            <option value="">Elige una frase</option>
+            <option value="a">Persas contra griegos</option>
+            <option value="b">Atenas crea la Liga de Delos</option>
+            <option value="c">Esparta lucha contra Atenas y gana</option>
+            <option value="d">Grecia queda débil</option>
+            <option value="e">Filipo II conquista Grecia</option>
+            <option value="f">Alejandro Magno expande Grecia</option>
+          </select>
+        </label>
+        <label class="order-item">
+          <span class="order-num">2</span>
+          <select id="ord2">
+            <option value="">Elige una frase</option>
+            <option value="a">Persas contra griegos</option>
+            <option value="b">Atenas crea la Liga de Delos</option>
+            <option value="c">Esparta lucha contra Atenas y gana</option>
+            <option value="d">Grecia queda débil</option>
+            <option value="e">Filipo II conquista Grecia</option>
+            <option value="f">Alejandro Magno expande Grecia</option>
+          </select>
+        </label>
+        <label class="order-item">
+          <span class="order-num">3</span>
+          <select id="ord3">
+            <option value="">Elige una frase</option>
+            <option value="a">Persas contra griegos</option>
+            <option value="b">Atenas crea la Liga de Delos</option>
+            <option value="c">Esparta lucha contra Atenas y gana</option>
+            <option value="d">Grecia queda débil</option>
+            <option value="e">Filipo II conquista Grecia</option>
+            <option value="f">Alejandro Magno expande Grecia</option>
+          </select>
+        </label>
+        <label class="order-item">
+          <span class="order-num">4</span>
+          <select id="ord4">
+            <option value="">Elige una frase</option>
+            <option value="a">Persas contra griegos</option>
+            <option value="b">Atenas crea la Liga de Delos</option>
+            <option value="c">Esparta lucha contra Atenas y gana</option>
+            <option value="d">Grecia queda débil</option>
+            <option value="e">Filipo II conquista Grecia</option>
+            <option value="f">Alejandro Magno expande Grecia</option>
+          </select>
+        </label>
+        <label class="order-item">
+          <span class="order-num">5</span>
+          <select id="ord5">
+            <option value="">Elige una frase</option>
+            <option value="a">Persas contra griegos</option>
+            <option value="b">Atenas crea la Liga de Delos</option>
+            <option value="c">Esparta lucha contra Atenas y gana</option>
+            <option value="d">Grecia queda débil</option>
+            <option value="e">Filipo II conquista Grecia</option>
+            <option value="f">Alejandro Magno expande Grecia</option>
+          </select>
+        </label>
+        <label class="order-item">
+          <span class="order-num">6</span>
+          <select id="ord6">
+            <option value="">Elige una frase</option>
+            <option value="a">Persas contra griegos</option>
+            <option value="b">Atenas crea la Liga de Delos</option>
+            <option value="c">Esparta lucha contra Atenas y gana</option>
+            <option value="d">Grecia queda débil</option>
+            <option value="e">Filipo II conquista Grecia</option>
+            <option value="f">Alejandro Magno expande Grecia</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkOrder()">Corregir</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb1"></div>
+    </section>
+
+    <!-- 4 -->
+    <section class="screen" data-title="4 · Causa y consecuencia">
+      <h2>Actividad 2 · Causa y consecuencia</h2>
+      <p class="sub">Relaciona cada hecho con su consecuencia.</p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>1. Atenas crea la Liga de Delos</h3>
+          <select id="cc1">
+            <option value="">Elige una consecuencia</option>
+            <option value="a">Las polis pagan dinero y hay ejército común</option>
+            <option value="b">Alejandro llega a la India</option>
+            <option value="c">Filipo II muere</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>2. Esparta gana a Atenas</h3>
+          <select id="cc2">
+            <option value="">Elige una consecuencia</option>
+            <option value="a">Grecia queda débil y destruida</option>
+            <option value="b">Los persas ganan</option>
+            <option value="c">La Liga de Delos se crea</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>3. Grecia queda débil</h3>
+          <select id="cc3">
+            <option value="">Elige una consecuencia</option>
+            <option value="a">Filipo II conquista Grecia</option>
+            <option value="b">Esparta crea la Liga</option>
+            <option value="c">Grecia conquista Macedonia</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>4. Filipo II conquista Grecia</h3>
+          <select id="cc4">
+            <option value="">Elige una consecuencia</option>
+            <option value="a">Su hijo Alejandro Magno expande el poder griego</option>
+            <option value="b">Esparta vuelve a ganar</option>
+            <option value="c">Los persas atacan otra vez</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkCause()">Corregir</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb2"></div>
+    </section>
+
+    <!-- 5 -->
+    <section class="screen" data-title="5 · Completa">
+      <h2>Actividad 3 · Completa con palabras</h2>
+      <p class="sub">Usa las palabras correctas para reconstruir la historia.</p>
+
+      <div class="text-box">
+        <strong>Banco de palabras:</strong>
+        Persas · Delos · dinero · Esparta · débil · Filipo II · Alejandro Magno · India
+      </div>
+
+      <div class="card">
+        <p>Los <input type="text" id="g1" placeholder="palabra"> luchan contra los griegos.</p>
+        <p>Atenas crea la Liga de <input type="text" id="g2" placeholder="palabra">.</p>
+        <p>Las polis pagan <input type="text" id="g3" placeholder="palabra"> para tener ejército.</p>
+        <p><input type="text" id="g4" placeholder="palabra"> lucha contra Atenas y gana.</p>
+        <p>Grecia queda <input type="text" id="g5" placeholder="palabra">.</p>
+        <p><input type="text" id="g6" placeholder="palabra"> conquista Grecia.</p>
+        <p><input type="text" id="g7" placeholder="palabra"> expande Grecia hasta la <input type="text" id="g8" placeholder="palabra">.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkGaps()">Corregir</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb3"></div>
+    </section>
+
+    <!-- 6 -->
+    <section class="screen" data-title="6 · Verdadero o falso">
+      <h2>Actividad 4 · Verdadero o falso</h2>
+      <p class="sub">Marca si cada frase es verdadera o falsa.</p>
+
+      <div class="question">
+        <p>1. Atenas crea la Liga de Delos.</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="vf1" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="vf1" value="f"> Falso</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>2. Esparta ayuda a Atenas a mandar más.</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="vf2" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="vf2" value="f"> Falso</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>3. Después de la guerra entre Esparta y Atenas, Grecia queda débil.</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="vf3" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="vf3" value="f"> Falso</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>4. Filipo II conquista Grecia cuando Grecia está fuerte y unida.</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="vf4" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="vf4" value="f"> Falso</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>5. Alejandro Magno expande Grecia hasta la India.</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="vf5" value="v"> Verdadero</label>
+          <label class="option"><input type="radio" name="vf5" value="f"> Falso</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkVF()">Corregir</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb4"></div>
+    </section>
+
+    <!-- 7 -->
+    <section class="screen" data-title="7 · Quién hizo qué">
+      <h2>Actividad 5 · ¿Quién hizo qué?</h2>
+      <p class="sub">Relaciona cada personaje o pueblo con su acción.</p>
+
+      <div class="grid g3">
+        <div class="card">
+          <h3>Persas</h3>
+          <select id="qh1">
+            <option value="">Elige</option>
+            <option value="a">Luchan contra los griegos</option>
+            <option value="b">Crean la Liga de Delos</option>
+            <option value="c">Llegan a la India</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>Atenas</h3>
+          <select id="qh2">
+            <option value="">Elige</option>
+            <option value="a">Conquista Grecia</option>
+            <option value="b">Crea la Liga de Delos</option>
+            <option value="c">Gana la guerra final</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>Esparta</h3>
+          <select id="qh3">
+            <option value="">Elige</option>
+            <option value="a">Lucha contra Atenas y gana</option>
+            <option value="b">Paga impuestos</option>
+            <option value="c">Expande Grecia hasta la India</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>Filipo II</h3>
+          <select id="qh4">
+            <option value="">Elige</option>
+            <option value="a">Explica la democracia</option>
+            <option value="b">Conquista Grecia</option>
+            <option value="c">Crea la Liga de Delos</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>Alejandro Magno</h3>
+          <select id="qh5">
+            <option value="">Elige</option>
+            <option value="a">Expande Grecia hasta la India</option>
+            <option value="b">Lucha contra Persia en Maratón</option>
+            <option value="c">Paga impuestos a Atenas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkWho()">Corregir</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb5"></div>
+    </section>
+
+    <!-- 8 -->
+    <section class="screen" data-title="8 · Antes y después">
+      <h2>Actividad 6 · Antes y después</h2>
+      <p class="sub">Piensa qué pasa primero y qué pasa después.</p>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>1. Antes</h3>
+          <p>Atenas crea la Liga de Delos.</p>
+          <h3>Después</h3>
+          <select id="ad1">
+            <option value="">Elige</option>
+            <option value="a">Las polis pagan para tener ejército</option>
+            <option value="b">Alejandro llega a la India</option>
+            <option value="c">Filipo II muere</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>2. Antes</h3>
+          <p>Esparta gana a Atenas.</p>
+          <h3>Después</h3>
+          <select id="ad2">
+            <option value="">Elige</option>
+            <option value="a">Grecia queda débil</option>
+            <option value="b">Se crea la Liga de Delos</option>
+            <option value="c">Persia conquista Macedonia</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>3. Antes</h3>
+          <p>Grecia queda débil.</p>
+          <h3>Después</h3>
+          <select id="ad3">
+            <option value="">Elige</option>
+            <option value="a">Filipo II conquista Grecia</option>
+            <option value="b">Atenas funda la democracia</option>
+            <option value="c">Esparta paga a Persia</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <h3>4. Antes</h3>
+          <p>Filipo II conquista Grecia.</p>
+          <h3>Después</h3>
+          <select id="ad4">
+            <option value="">Elige</option>
+            <option value="a">Alejandro Magno expande Grecia</option>
+            <option value="b">Se crea la Liga de Delos</option>
+            <option value="c">Grecia vence a Persia</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkAfter()">Corregir</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb6"></div>
+    </section>
+
+    <!-- 9 -->
+    <section class="screen" data-title="9 · Lo explico yo">
+      <h2>Rutina 3 · Lo explico yo</h2>
+      <p class="sub">Ahora escribe la historia en frases cortas, como producto final.</p>
+
+      <div class="grid g2">
+        <div class="card soft3">
+          <div class="tag">Modelo guiado</div>
+          <p>Primero, los persas luchan contra los griegos.</p>
+          <p>Después, Atenas crea la Liga de Delos.</p>
+          <p>Las polis pagan dinero para tener ejército.</p>
+          <p>Luego, Esparta lucha contra Atenas y gana.</p>
+          <p>Grecia queda débil.</p>
+          <p>Entonces, Filipo II conquista Grecia.</p>
+          <p>Después, Alejandro Magno expande Grecia hasta la India.</p>
+        </div>
+
+        <div class="card">
+          <div class="tag">Tu explicación</div>
+          <p><strong>Escribe la historia con al menos 5 frases cortas.</strong></p>
+          <textarea id="write1" placeholder="Primero... Después... Luego..."></textarea>
+          <div class="mini">Consejo: usa conectores simples: primero, después, luego, entonces.</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkWriting()">Revisar</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb7"></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="screen" data-title="10 · Test final">
+      <h2>Test final</h2>
+      <p class="sub">Comprueba si ya entiendes la sucesión de acontecimientos.</p>
+
+      <div class="question">
+        <p>1. ¿Qué crea Atenas para unir a muchas polis?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="ex1" value="a"> La Liga de Delos</label>
+          <label class="option"><input type="radio" name="ex1" value="b"> El Imperio romano</label>
+          <label class="option"><input type="radio" name="ex1" value="c"> La India</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>2. ¿Para qué pagaban las polis?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="ex2" value="a"> Para hacer teatros</label>
+          <label class="option"><input type="radio" name="ex2" value="b"> Para tener un ejército</label>
+          <label class="option"><input type="radio" name="ex2" value="c"> Para comprar barcos persas</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>3. ¿Quién gana la guerra contra Atenas?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="ex3" value="a"> Persia</label>
+          <label class="option"><input type="radio" name="ex3" value="b"> Macedonia</label>
+          <label class="option"><input type="radio" name="ex3" value="c"> Esparta</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>4. ¿Qué pasa con Grecia después de esa guerra?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="ex4" value="a"> Queda débil</label>
+          <label class="option"><input type="radio" name="ex4" value="b"> Se hace más fuerte</label>
+          <label class="option"><input type="radio" name="ex4" value="c"> Conquista Persia</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>5. ¿Quién conquista Grecia después?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="ex5" value="a"> Pericles</label>
+          <label class="option"><input type="radio" name="ex5" value="b"> Filipo II</label>
+          <label class="option"><input type="radio" name="ex5" value="c"> Leónidas</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <p>6. ¿Quién expande Grecia hasta la India?</p>
+        <div class="options">
+          <label class="option"><input type="radio" name="ex6" value="a"> Alejandro Magno</label>
+          <label class="option"><input type="radio" name="ex6" value="b"> Esparta</label>
+          <label class="option"><input type="radio" name="ex6" value="c"> Los persas</label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="checkExam()">Corregir test</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+      <div class="feedback" id="fb8"></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="screen" data-title="11 · Solo fallos">
+      <h2>Solo fallos</h2>
+      <p class="sub">Aquí aparecen solo los puntos que debes repasar.</p>
+      <div id="reviewList" class="review-list"></div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary next-btn">Seguir</button>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="screen" data-title="12 · Resultado final">
+      <h2>Resultado final</h2>
+      <p class="sub">Mira tu nivel y quédate con la secuencia clave.</p>
+
+      <div class="grid g2">
+        <div class="card center">
+          <div class="tag">Tu puntuación final</div>
+          <div class="score-big" id="finalScore">0</div>
+          <p id="finalMsg"><strong>Empieza y verás cómo subes.</strong></p>
+        </div>
+
+        <div class="card">
+          <div class="tag">Secuencia final</div>
+          <div class="pill">Persas vs griegos</div>
+          <div class="pill">Liga de Delos</div>
+          <div class="pill">Polis pagan</div>
+          <div class="pill">Esparta gana</div>
+          <div class="pill">Grecia débil</div>
+          <div class="pill">Filipo II</div>
+          <div class="pill">Alejandro Magno</div>
+        </div>
+      </div>
+
+      <div class="text-box" style="margin-top:16px">
+        <strong>Respuesta final modelo:</strong><br>
+        Primero, los persas luchan contra los griegos. Después, Atenas crea la Liga de Delos para unir a las polis. Las polis pagan dinero para tener ejército. Luego, Esparta lucha contra Atenas y gana. Grecia queda débil. Entonces, Filipo II conquista Grecia. Después, Alejandro Magno expande Grecia hasta la India.
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary prev-btn">Atrás</button>
+        <button class="btn primary" onclick="resetAll()">Empezar de nuevo</button>
+      </div>
+
+      <p class="footer-note">
+        Idea clave: <strong>guerra con Persia → poder de Atenas → guerra con Esparta → Grecia débil → Macedonia conquista → Alejandro expande</strong>.
+      </p>
+    </section>
+  </div>
+
+  <script>
+    const screens = [...document.querySelectorAll('.screen')];
+    const nav = document.getElementById('nav');
+
+    let current = 0;
+    let score = 0;
+    let completed = new Set();
+    let errors = [];
+
+    function normalize(str){
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
+    function buildNav(){
+      screens.forEach((screen, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = screen.dataset.title;
+        btn.addEventListener('click', () => goTo(i));
+        nav.appendChild(btn);
+      });
+      updateNav();
+    }
+
+    function updateNav(){
+      [...nav.children].forEach((b, i) => b.classList.toggle('active', i === current));
+    }
+
+    function goTo(i){
+      current = Math.max(0, Math.min(screens.length - 1, i));
+      screens.forEach((s, idx) => s.classList.toggle('active', idx === current));
+      updateNav();
+      if (current === 10) renderReview();
+      renderStats();
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    document.querySelectorAll('.next-btn').forEach(btn => btn.addEventListener('click', () => goTo(current + 1)));
+    document.querySelectorAll('.prev-btn').forEach(btn => btn.addEventListener('click', () => goTo(current - 1)));
+
+    function addPoints(points, key){
+      if (!completed.has(key)){
+        completed.add(key);
+        score += points;
+      }
+      renderStats();
+    }
+
+    function addError(title, help){
+      const exists = errors.some(e => e.title === title);
+      if (!exists) errors.push({title, help});
+      renderStats();
+    }
+
+    function renderStats(){
+      document.getElementById('score').textContent = score;
+      document.getElementById('done').textContent = completed.size;
+      document.getElementById('errorsCount').textContent = errors.length;
+
+      const percent = Math.round((completed.size / 8) * 100);
+      document.getElementById('level').textContent = percent + '%';
+      document.getElementById('bar').style.width = percent + '%';
+
+      document.getElementById('finalScore').textContent = score;
+      const msg = document.getElementById('finalMsg');
+
+      if (score >= 38){
+        msg.innerHTML = "<strong>¡Nivel muy alto!</strong><br>Ya controlas muy bien la secuencia histórica.";
+      } else if (score >= 28){
+        msg.innerHTML = "<strong>Buen nivel.</strong><br>Entiendes la historia y sus relaciones principales.";
+      } else if (score >= 18){
+        msg.innerHTML = "<strong>Vas progresando.</strong><br>Todavía conviene reforzar el orden y las consecuencias.";
+      } else {
+        msg.innerHTML = "<strong>Estás construyendo base.</strong><br>Repite la secuencia visual y las actividades de causa y consecuencia.";
+      }
+    }
+
+    function showFb(id, type, html){
+      const box = document.getElementById(id);
+      box.className = 'feedback ' + type;
+      box.innerHTML = html;
+    }
+
+    function checkOrder(){
+      const values = [
+        document.getElementById('ord1').value,
+        document.getElementById('ord2').value,
+        document.getElementById('ord3').value,
+        document.getElementById('ord4').value,
+        document.getElementById('ord5').value,
+        document.getElementById('ord6').value
+      ];
+      const correct = ['a','b','c','d','e','f'];
+      let ok = values.filter((v,i) => v === correct[i]).length;
+
+      if (ok === 6){
+        addPoints(8,'order');
+        showFb('fb1','ok','Perfecto. Has ordenado la historia completa correctamente.');
+      } else if (ok >= 4){
+        addPoints(5,'order');
+        addError('Ordena la historia','Repasa la secuencia base: Persia → Delos → Esparta → Grecia débil → Filipo II → Alejandro.');
+        showFb('fb1','warn','Vas bien, pero aún hay alguna posición que debes ajustar.');
+      } else {
+        addPoints(3,'order');
+        addError('Ordena la historia','Necesitas volver a mirar la línea del tiempo inicial.');
+        showFb('fb1','bad','Revisa la secuencia visual del principio y vuelve a intentarlo mentalmente.');
+      }
+    }
+
+    function checkCause(){
+      let ok = 0;
+      if (document.getElementById('cc1').value === 'a') ok++;
+      if (document.getElementById('cc2').value === 'a') ok++;
+      if (document.getElementById('cc3').value === 'a') ok++;
+      if (document.getElementById('cc4').value === 'a') ok++;
+
+      if (ok === 4){
+        addPoints(8,'cause');
+        showFb('fb2','ok','Excelente. Entiendes bien la relación entre los hechos.');
+      } else if (ok >= 3){
+        addPoints(5,'cause');
+        addError('Causa y consecuencia','Piensa siempre: ¿qué provoca cada hecho? ¿qué pasa después?');
+        showFb('fb2','warn','Bien. Ya interpretas bastante, pero aún hay una relación que conviene reforzar.');
+      } else {
+        addPoints(3,'cause');
+        addError('Causa y consecuencia','Necesitas trabajar más la idea de antes → después.');
+        showFb('fb2','bad','Vuelve a la rutina visual: primero hecho, luego consecuencia.');
+      }
+    }
+
+    function checkGaps(){
+      const answers = [
+        normalize(document.getElementById('g1').value),
+        normalize(document.getElementById('g2').value),
+        normalize(document.getElementById('g3').value),
+        normalize(document.getElementById('g4').value),
+        normalize(document.getElementById('g5').value),
+        normalize(document.getElementById('g6').value),
+        normalize(document.getElementById('g7').value),
+        normalize(document.getElementById('g8').value)
+      ];
+      const correct = ['persas','delos','dinero','esparta','debil','filipo ii','alejandro magno','india'];
+
+      let ok = 0;
+      answers.forEach((a, i) => {
+        if (a === correct[i]) ok++;
+      });
+
+      if (ok === 8){
+        addPoints(8,'gaps');
+        showFb('fb3','ok','Muy bien. Has reconstruido la historia completa con las palabras clave.');
+      } else if (ok >= 5){
+        addPoints(5,'gaps');
+        addError('Completa con palabras','Repasa los nombres clave: Delos, Esparta, Filipo II, Alejandro Magno.');
+        showFb('fb3','warn','Buen trabajo. Solo te faltan algunas palabras clave.');
+      } else {
+        addPoints(3,'gaps');
+        addError('Completa con palabras','Necesitas repetir el banco de palabras y asociarlo a la secuencia.');
+        showFb('fb3','bad','Fíjate otra vez en el banco de palabras y en la línea del tiempo.');
+      }
+    }
+
+    function checkVF(){
+      let ok = 0;
+      if (document.querySelector('input[name="vf1"]:checked')?.value === 'v') ok++;
+      if (document.querySelector('input[name="vf2"]:checked')?.value === 'f') ok++;
+      if (document.querySelector('input[name="vf3"]:checked')?.value === 'v') ok++;
+      if (document.querySelector('input[name="vf4"]:checked')?.value === 'f') ok++;
+      if (document.querySelector('input[name="vf5"]:checked')?.value === 'v') ok++;
+
+      if (ok === 5){
+        addPoints(8,'vf');
+        showFb('fb4','ok','Perfecto. Muy buena comprensión de la historia.');
+      } else if (ok >= 3){
+        addPoints(5,'vf');
+        addError('Verdadero o falso','Repasa especialmente por qué Grecia queda débil y por qué Filipo II la conquista.');
+        showFb('fb4','warn','Bien. Ya tienes bastante clara la secuencia, pero aún conviene afinar.');
+      } else {
+        addPoints(3,'vf');
+        addError('Verdadero o falso','Necesitas fijarte mejor en las ideas principales.');
+        showFb('fb4','bad','Vuelve a leer las frases base y compáralas con las preguntas.');
+      }
+    }
+
+    function checkWho(){
+      let ok = 0;
+      if (document.getElementById('qh1').value === 'a') ok++;
+      if (document.getElementById('qh2').value === 'b') ok++;
+      if (document.getElementById('qh3').value === 'a') ok++;
+      if (document.getElementById('qh4').value === 'b') ok++;
+      if (document.getElementById('qh5').value === 'a') ok++;
+
+      if (ok === 5){
+        addPoints(8,'who');
+        showFb('fb5','ok','Muy bien. Sabes identificar quién hace qué.');
+      } else if (ok >= 3){
+        addPoints(5,'who');
+        addError('¿Quién hizo qué?','Relaciona siempre personaje/pueblo con su acción principal.');
+        showFb('fb5','warn','Bien, pero aún hay algún personaje que debes asociar mejor.');
+      } else {
+        addPoints(3,'who');
+        addError('¿Quién hizo qué?','Repasa Persas, Atenas, Esparta, Filipo II y Alejandro Magno.');
+        showFb('fb5','bad','Necesitas reforzar la asociación entre nombres y acciones.');
+      }
+    }
+
+    function checkAfter(){
+      let ok = 0;
+      if (document.getElementById('ad1').value === 'a') ok++;
+      if (document.getElementById('ad2').value === 'a') ok++;
+      if (document.getElementById('ad3').value === 'a') ok++;
+      if (document.getElementById('ad4').value === 'a') ok++;
+
+      if (ok === 4){
+        addPoints(8,'after');
+        showFb('fb6','ok','Excelente. Dominas bastante bien el antes y el después.');
+      } else if (ok >= 3){
+        addPoints(5,'after');
+        addError('Antes y después','Practica la secuencia con conectores: primero, después, luego, entonces.');
+        showFb('fb6','warn','Muy bien. Solo falta asegurar una relación temporal.');
+      } else {
+        addPoints(3,'after');
+        addError('Antes y después','Necesitas reforzar la lógica temporal de la historia.');
+        showFb('fb6','bad','Vuelve a mirar la secuencia inicial y repítela en voz baja o leyendo.');
+      }
+    }
+
+    function checkWriting(){
+      const t = normalize(document.getElementById('write1').value);
+      let hits = 0;
+
+      if (t.length > 120) hits++;
+      if (t.includes('persa') || t.includes('persas')) hits++;
+      if (t.includes('delos')) hits++;
+      if (t.includes('esparta')) hits++;
+      if (t.includes('filipo')) hits++;
+      if (t.includes('alejandro')) hits++;
+      if (t.includes('india')) hits++;
+      if (t.includes('despues') || t.includes('luego') || t.includes('primero') || t.includes('entonces')) hits++;
+
+      if (hits >= 7){
+        addPoints(8,'writing');
+        showFb('fb7','ok','Muy buena explicación. Ya estás expresando la secuencia con mucha solidez.');
+      } else if (hits >= 4){
+        addPoints(5,'writing');
+        addError('Lo explico yo','Añade más nombres clave y más conectores temporales.');
+        showFb('fb7','warn','La explicación va bien, pero puede ser más completa y ordenada.');
+      } else {
+        addPoints(3,'writing');
+        addError('Lo explico yo','Apóyate en el modelo guiado y escribe una frase por cada hecho importante.');
+        showFb('fb7','bad','Necesitas una explicación más completa. Usa el modelo de la izquierda.');
+      }
+    }
+
+    function checkExam(){
+      let ok = 0;
+      if (document.querySelector('input[name="ex1"]:checked')?.value === 'a') ok++;
+      if (document.querySelector('input[name="ex2"]:checked')?.value === 'b') ok++;
+      if (document.querySelector('input[name="ex3"]:checked')?.value === 'c') ok++;
+      if (document.querySelector('input[name="ex4"]:checked')?.value === 'a') ok++;
+      if (document.querySelector('input[name="ex5"]:checked')?.value === 'b') ok++;
+      if (document.querySelector('input[name="ex6"]:checked')?.value === 'a') ok++;
+
+      if (ok === 6){
+        addPoints(10,'exam');
+        showFb('fb8','ok','¡Test perfecto! Ya controlas muy bien esta cadena histórica.');
+      } else if (ok >= 4){
+        addPoints(6,'exam');
+        addError('Test final','Repasa solo las preguntas que más te hayan costado.');
+        showFb('fb8','warn','Buen resultado. Con un pequeño repaso puedes consolidarlo muy bien.');
+      } else {
+        addPoints(3,'exam');
+        addError('Test final','Necesitas reforzar secuencia, personajes y consecuencias.');
+        showFb('fb8','bad','Repite la rutina visual y las actividades clave antes de cerrar.');
+      }
+    }
+
+    function renderReview(){
+      const box = document.getElementById('reviewList');
+      box.innerHTML = '';
+
+      if (errors.length === 0){
+        box.innerHTML = `
+          <div class="review-item" style="background:#ecfdf3;border-color:#bde6c9;color:#166534">
+            <strong>¡No has dejado fallos!</strong><br>
+            Muy buena señal. Ya tienes la secuencia bastante consolidada.
+          </div>
+        `;
+        return;
+      }
+
+      errors.forEach(err => {
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `<strong>${err.title}</strong><br><span class="mini">${err.help}</span>`;
+        box.appendChild(div);
+      });
+    }
+
+    function resetAll(){
+      score = 0;
+      completed = new Set();
+      errors = [];
+
+      document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+      document.querySelectorAll('input[type="text"], textarea').forEach(i => i.value = '');
+      document.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
+      document.querySelectorAll('.feedback').forEach(f => {
+        f.className = 'feedback';
+        f.innerHTML = '';
+      });
+
+      renderStats();
+      goTo(0);
+    }
+
+    buildNav();
+    renderStats();
+  </script>
+</body>
+</html>
